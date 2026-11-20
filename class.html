@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google Homepage</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: radial-gradient(circle at top, #18213b, #080b17 65%);
+            color: white;
+            min-height: 100vh;
+        }
+
+        .top {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 22px;
+            padding: 18px 30px;
+        }
+
+        .top a {
+            color: white;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .top a:hover {
+            text-decoration: underline;
+        }
+
+        .menu {
+            font-size: 23px;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 50%;
+        }
+
+        .menu:hover {
+            background-color: #30364a;
+        }
+
+        .profile {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 2px solid #8ab4f8;
+            cursor: pointer;
+        }
+
+        .profile img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .main {
+            text-align: center;
+            margin-top: 105px;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 100px;
+            font-weight: 500;
+            letter-spacing: -6px;
+            margin-bottom: 35px;
+        }
+
+        .blue {
+            color: #4285F4;
+        }
+
+        .red {
+            color: #EA4335;
+        }
+
+        .yellow {
+            color: #FBBC05;
+        }
+
+        .green {
+            color: #34A853;
+        }
+
+        .search {
+            background-color: #ffffff;
+            max-width: 650px;
+            width: 90%;
+            height: 58px;
+            margin: auto;
+            padding: 0 20px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .search:hover,
+        .search:focus-within {
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.4);
+            transform: scale(1.01);
+        }
+
+        .search input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            min-width: 0;
+            color: #202124;
+        }
+
+        .search span {
+            color: #5f6368;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .search span:hover {
+            color: #4285F4;
+        }
+
+        .buttons {
+            margin-top: 30px;
+        }
+
+        .buttons button {
+            background-color: #30364a;
+            color: white;
+            border: 1px solid transparent;
+            padding: 12px 20px;
+            border-radius: 5px;
+            margin: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .buttons button:hover {
+            border: 1px solid #7b849b;
+            background-color: #41495f;
+        }
+
+        .shortcuts {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 50px;
+        }
+
+        .shortcut {
+            text-align: center;
+            width: 115px;
+            color: white;
+            text-decoration: none;
+            padding: 12px 5px;
+            border-radius: 12px;
+            transition: 0.3s;
+        }
+
+        .shortcut:hover {
+            background-color: rgba(255, 255, 255, 0.10);
+            transform: translateY(-5px);
+        }
+
+        .circle {
+            background-color: #30364a;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            margin: auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 22px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .shortcut:hover .circle {
+            background-color: #48536e;
+        }
+
+        .shortcut p {
+            font-size: 13px;
+            margin-top: 12px;
+        }
+
+        .footer {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            padding: 15px 25px;
+            background-color: rgba(255, 255, 255, 0.04);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            color: #b8c0d0;
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+
+            .top {
+                padding: 15px;
+                gap: 15px;
+            }
+
+            .main {
+                margin-top: 90px;
+            }
+
+            .logo {
+                font-size: 65px;
+                letter-spacing: -4px;
+            }
+
+            .search {
+                width: 100%;
+                height: 52px;
+                padding: 0 14px;
+                gap: 10px;
+            }
+
+            .search input {
+                font-size: 14px;
+            }
+
+            .shortcuts {
+                gap: 10px;
+                margin-top: 35px;
+            }
+
+            .shortcut {
+                width: 100px;
+            }
+
+            .footer {
+                text-align: center;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="top">
+
+        <a href="https://gmail.com">Gmail</a>
+
+        <a href="https://images.google.com">Images</a>
+
+        <div class="menu">&#8942;&#8942;&#8942;</div>
+
+        <div class="profile">
+            <img src="/images/40px-Google__G__logo.svg.webp" alt="Profile">
+        </div>
+
+    </div>
+
+    <div class="main">
+
+        <div class="logo">
+            <span class="blue">G</span><span class="red">o</span><span class="yellow">o</span><span
+                class="blue">g</span><span class="green">l</span><span class="red">e</span>
+        </div>
+
+        <form class="search" action="https://www.google.com/search" method="get">
+
+            <span>⌕</span>
+
+            <input type="text" name="q" placeholder="Search Google or type a URL">
+
+            <span title="Voice search">🎙</span>
+
+            <span title="Google Lens">📷</span>
+
+        </form>
+
+        <div class="buttons">
+
+            <button type="button" onclick="document.querySelector('.search input').form.requestSubmit()">
+                Google Search
+            </button>
+
+            <button type="button" onclick="document.querySelector('.search input').focus()">
+                I'm Feeling Lucky
+            </button>
+
+        </div>
+
+        <div class="shortcuts">
+
+            <a href="https://www.w3schools.com" class="shortcut">
+
+                <div class="circle">W</div>
+
+                <p>W3Schools</p>
+
+            </a>
+
+
+            <a href="#" class="shortcut">
+
+                <div class="circle">C</div>
+
+                <p>Learn Free Online</p>
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+        Your personalized search homepage
+    </div>
+
+</body>
+
+</html>
